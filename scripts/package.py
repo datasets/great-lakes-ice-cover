@@ -9,7 +9,7 @@ LAKE = F("lake", "string", "Superior, Michigan, Huron, Erie, Ontario, or All Gre
 pkg = {
     "name": "great-lakes-ice-cover",
     "title": "Great Lakes Ice Cover since 1973",
-    "description": "At the peak of winter the Great Lakes are now about 44% covered in ice on average, down from 58% before 2000, and four of the six lowest peaks have come since 2012. Annual maximum ice cover and its date for each lake and the lakes together, and daily ice cover every winter since 1973, from NOAA's Great Lakes Environmental Research Laboratory.",
+    "description": "At the peak of winter the Great Lakes are now about 44% covered in ice on average (2017-2026), down from 58% in 1973-1999, and four of the six lowest peaks have come since 2012. Annual maximum ice cover and its date for each lake and the lakes together, and daily ice cover every winter since 1973, from NOAA's Great Lakes Environmental Research Laboratory.",
     "status": "monitored",
     "version": "2026.12.0",
     "keywords": [
@@ -17,7 +17,7 @@ pkg = {
         "Lake Michigan ice", "Lake Erie ice cover", "Lake Huron ice", "Lake Ontario ice", "NOAA GLERL ice data",
         "Great Lakes winter climate change", "daily lake ice concentration", "Great Lakes Ice Cover Database",
     ],
-    "licenses": [{"name": "other-pd", "title": "US Government work: NOAA GLERL states the information is public and may be distributed or copied, and requests credit. Credit NOAA Great Lakes Environmental Research Laboratory.",
+    "licenses": [{"name": "other-pd", "title": "NOAA GLERL considers this public information that may be distributed or copied, and asks for credit; ice cover figures are facts, not copyrightable in the US. Credit NOAA Great Lakes Environmental Research Laboratory.",
                   "path": "https://www.glerl.noaa.gov/home/notice.html"}],
     "sources": [{"title": "NOAA Great Lakes Environmental Research Laboratory (GLERL), Great Lakes Ice Cover Database (from US National Ice Center and Canadian Ice Service ice charts)", "path": SRC}],
     "upkeep": {"mode": "living", "refresh": "monthly", "workflow": ".github/workflows/update.yml", "maxLagDays": 400,
@@ -39,12 +39,12 @@ pkg = {
              F("date", "date", "Day."),
              F("ice_year", "integer", "Winter, named by its January year (November and December 2025 belong to 2026)."),
              LAKE,
-             F("ice_cover_pct", "number", "Share of the lake's surface covered by ice that day, in percent. Days the source leaves blank (not recorded) are left out; zero means open water."),
+             F("ice_cover_pct", "number", "Share of the lake's surface covered by ice that day, in percent. Days the source leaves blank (not recorded) are left out; zero means open water. For winters 1973-2010 GLERL interpolated between less frequent ice charts, so some daily values are estimates."),
          ], "primaryKey": ["date", "lake"]}},
     ],
     "views": [{
         "name": "peak-ice",
-        "title": "Peak winter ice on the Great Lakes now averages 44%, down from 58% before 2000",
+        "title": "Peak winter ice on the Great Lakes averaged 44% in 2017-2026, down from 58% in 1973-1999",
         "description": "Highest ice cover of each winter on the five Great Lakes together, 1973 to 2026 (dots), and the 10-winter average (line). Winters are named by their January year.",
         "resourceName": "annual-maximum",
         "specType": "plot",

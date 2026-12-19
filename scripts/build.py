@@ -2,7 +2,7 @@
 
     python3 scripts/build.py
 """
-import csv, datetime, pathlib
+import csv, datetime, decimal, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 A = ROOT / "archive"
@@ -48,8 +48,9 @@ def annual():
     if {r["year"] for r in rows} != set(cover):
         raise SystemExit("AMIC.txt and dates_AMIC.txt years differ")
     for r in rows:
-        last10 = [x["max_ice_cover_pct"] for x in rows if x["lake"] == r["lake"] and r["year"] - 9 <= x["year"] <= r["year"]]
-        r["max_ice_cover_10yr_avg"] = round(sum(last10) / 10, 1) if len(last10) == 10 else ""
+        last10 = [decimal.Decimal(str(x["max_ice_cover_pct"])) for x in rows if x["lake"] == r["lake"] and r["year"] - 9 <= x["year"] <= r["year"]]
+        avg = (sum(last10) / 10).quantize(decimal.Decimal("0.1"), rounding=decimal.ROUND_HALF_UP)  # exact decimal, half up
+        r["max_ice_cover_10yr_avg"] = float(avg) if len(last10) == 10 else ""
     return rows
 
 
