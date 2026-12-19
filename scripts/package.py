@@ -50,7 +50,7 @@ pkg = {
         "specType": "plot",
         "spec": {
             "height": 340, "marginLeft": 45,
-            "x": {"tickFormat": "d", "label": "Winter (January year)", "domain": [1972, 2027]},
+            "x": {"tickFormat": "d", "label": "Winter (January year)"},
             "y": {"grid": True, "label": "Highest ice cover (% of lake surface)", "domain": [0, 100]},
             "marks": [
                 {"type": "dot", "x": "year", "y": "max_ice_cover_pct", "fill": "#8b929d", "stroke": "#8b929d", "r": 3,

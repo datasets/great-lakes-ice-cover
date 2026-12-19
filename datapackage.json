@@ -166,11 +166,7 @@
         "marginLeft": 45,
         "x": {
           "tickFormat": "d",
-          "label": "Winter (January year)",
-          "domain": [
-            1972,
-            2027
-          ]
+          "label": "Winter (January year)"
         },
         "y": {
           "grid": true,
