@@ -12,7 +12,7 @@ FILES.update({f"daily/{l}.txt": f"daily_{l}.txt" for l in ("bas", "sup", "mic", 
 
 def main():
     for src, dest in FILES.items():
-        req = urllib.request.Request(BASE + src, headers={"User-Agent": "datahub.io data bot"})
+        req = urllib.request.Request(BASE + src, headers={"User-Agent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)"})
         with urllib.request.urlopen(req, timeout=60) as r:
             body = r.read()
         if len(body) < 300 or b"<html" in body[:500].lower():
